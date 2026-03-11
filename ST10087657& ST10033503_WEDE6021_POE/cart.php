@@ -4,11 +4,12 @@ include 'DBConn.php';
 
 session_start();
 
-$user_id = $_SESSION['user_id'];
-
-if(!isset($user_id)){
+if(!isset($_SESSION['user_id'])){
    header('location:login.php');
+   exit;
 }
+
+$user_id = $_SESSION['user_id'];
 
 if(isset($_POST['update_cart'])){
    $cart_id = $_POST['cart_id'];
@@ -19,13 +20,15 @@ if(isset($_POST['update_cart'])){
 
 if(isset($_GET['delete'])){
    $delete_id = $_GET['delete'];
-   mysqli_query($conn, "DELETE FROM `cart` WHERE id = '$delete_id'") or die('query failed');// Deleting the cart item from the database
+   mysqli_query($conn, "DELETE FROM `cart` WHERE id = '$delete_id'") or die('query failed');
    header('location:cart.php');
+   exit;
 }
 
 if(isset($_GET['delete_all'])){
-   mysqli_query($conn, "DELETE FROM `cart` WHERE user_id = '$user_id'") or die('query failed');//Deleting all cart items for the user in the database 
+   mysqli_query($conn, "DELETE FROM `cart` WHERE user_id = '$user_id'") or die('query failed');
    header('location:cart.php');
+   exit;
 }
 
 ?>

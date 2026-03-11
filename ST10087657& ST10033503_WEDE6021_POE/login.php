@@ -4,10 +4,10 @@ include 'DBConn.php';
 session_start();
 
 if(isset($_POST['submit'])){
-   $username = mysqli_real_escape_string($conn, $_POST['username']);
+   $email = mysqli_real_escape_string($conn, $_POST['email']);
    $password = mysqli_real_escape_string($conn, md5($_POST['password']));
    
-      $select_users = mysqli_query($conn, "SELECT * FROM `tbluser` WHERE username = '$username' AND password = '$password'") or die('query failed');
+      $select_users = mysqli_query($conn, "SELECT * FROM `tbluser` WHERE email = '$email' AND password = '$password'") or die('query failed');
    
       if(mysqli_num_rows($select_users) > 0){
    
@@ -19,6 +19,7 @@ if(isset($_POST['submit'])){
             $_SESSION['admin_email'] = $row['email'];
             $_SESSION['admin_id'] = $row['id'];
             header('location:admin_page.php');
+            exit;
    
          }elseif($row['user_type'] == 'user'){
    
@@ -26,6 +27,7 @@ if(isset($_POST['submit'])){
             $_SESSION['user_email'] = $row['email'];
             $_SESSION['user_id'] = $row['id'];
             header('location:index.php');
+            exit;
    
          }
    

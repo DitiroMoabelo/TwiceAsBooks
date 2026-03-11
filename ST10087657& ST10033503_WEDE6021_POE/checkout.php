@@ -4,11 +4,12 @@ include 'DBConn.php';
 
 session_start();
 
-$user_id = $_SESSION['user_id'];
-
-if(!isset($user_id)){
+if(!isset($_SESSION['user_id'])){
    header('location:login.php');
+   exit;
 }
+
+$user_id = $_SESSION['user_id'];
 
 if(isset($_POST['order_btn'])){
 
